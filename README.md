@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="assets/logo-wordmark.svg" alt="rustydav logo" width="380">
+</p>
+
+
 # rustydav: A Rust WebDAV Client Library
 
 `rustydav` is a comprehensive library for interacting with WebDAV servers, providing both
