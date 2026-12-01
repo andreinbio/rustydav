@@ -1,3 +1,8 @@
+# v0.2.1
+
+### Fixed
+* Fixed docs.rs build by enabling #![cfg_attr(docsrs, feature(doc_cfg))].
+
 # v0.2.0
 
 ### Added
