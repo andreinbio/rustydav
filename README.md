@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-wordmark.svg" alt="rustydav logo" width="380">
+  <img src="https://raw.githubusercontent.com/andreinbio/rustydav/main/assets/logo-wordmark.svg" alt="rustydav logo" width="380">
 </p>
 
 
@@ -40,7 +40,7 @@ rustydav = { version = "0.2.0", features = ["blocking"] }
 ## Usage Examples
 
 ### 1. Async Client (Recommended for concurrent applications)
-```rust
+```rust,no_run
 use rustydav::{WebDavClientBuilder, RustyDavError};
 
 #[tokio::main]
@@ -61,7 +61,7 @@ async fn main() -> Result<(), RustyDavError> {
 ```
 
 ### 2. Sync/Blocking Client (For scripts or non-async contexts)
-```rust
+```rust,no_run
 use rustydav::{WebDavClientBuilder, RustyDavError};
 
 fn main() -> Result<(), RustyDavError> {
@@ -95,18 +95,25 @@ The client supports the following core WebDAV methods. All paths should be relat
 All client methods return a `Result<Response, RustyDavError>`. You can handle failures
 using pattern matching to inspect specific error variations:
 
-```rust
-use rustydav::RustyDavError;
+```rust,no_run
+use rustydav::{WebDavClientBuilder, RustyDavError};
 
-match client.get("path/to/file").await {
-    Ok(response) => println!("Download completed: {}.", response.status()),
-    Err(RustyDavError::WebDaveStatus(err)) => {
-        eprintln!("Server error ({}): {}", err.status, err.body);
-    },
-    Err(RustyDavError::Http(err)) => {
-        eprintln!("Network or connection error: {}", err);
-    },
-    Err(err) => eprintln!("Configuration error: {}", err),
+#[tokio::main]
+async fn main() -> Result<(), RustyDavError> {
+    let client = WebDavClientBuilder::new("https://example.com").build()?;
+
+    match client.get("path/to/file").await {
+        Ok(response) => println!("Download completed: {}.", response.status()),
+        Err(RustyDavError::WebDavStatus(err)) => {
+            eprintln!("Server error ({}): {}", err.status, err.body);
+        },
+        Err(RustyDavError::Http(err)) => {
+            eprintln!("Network or connection error: {}", err);
+        },
+        Err(err) => eprintln!("Configuration error: {}", err),
+    }
+
+    Ok(())
 }
 ```
 Available `RustyDavError` variants:
