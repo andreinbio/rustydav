@@ -28,13 +28,13 @@ Add `rustydav` to your `Cargo.toml`. By default, it uses the **async** client. T
 ### Async (Default)
 ```toml
 [dependencies]
-rustydav = "0.2.0"
+rustydav = "0.2.1"
 ```
 
 ### Sync/Blocking
 ```toml
 [dependencies]
-rustydav = { version = "0.2.0", features = ["blocking"] }
+rustydav = { version = "0.2.1", features = ["blocking"] }
 ```
 
 ## Usage Examples

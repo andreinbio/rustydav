@@ -1,3 +1,4 @@
+#![cfg_attr(docsrs, feature(doc_cfg))]
 #![doc(
     html_logo_url = "https://raw.githubusercontent.com/andreinbio/rustydav/main/assets/logo-icon.svg",
     html_favicon_url = "https://raw.githubusercontent.com/andreinbio/rustydav/main/assets/logo-icon.svg"

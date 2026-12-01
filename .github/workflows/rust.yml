@@ -45,3 +45,12 @@ jobs:
         env:
           RUSTDOCFLAGS: "-D warnings"
         run: cargo doc --no-deps --all-features
+
+      # 8. Install Nightly and verify docs.rs build (with feature badges)
+      - name: Install Nightly for docs.rs check
+        uses: dtolnay/rust-toolchain@nightly
+
+      - name: Check docs.rs build
+        env:
+          RUSTDOCFLAGS: "--cfg docsrs -D warnings"
+        run: cargo +nightly doc --no-deps --all-features
