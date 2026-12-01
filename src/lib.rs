@@ -1,3 +1,8 @@
+//! #![doc(
+//!     html_logo_url = "https://github.com/andrenbio/rustydav/main/assets/logo-icon.svg",
+//!     html_favicon_url = "https://github.com/andrenbio/rustydav/main/assets/logo-icon.svg"
+//! )]
+//! 
 //! # rustydav: A Rust WebDAV Client Library
 //!
 //! `rustydav` is a comprehensive library for interacting with WebDAV servers, providing both
