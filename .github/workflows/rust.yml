@@ -39,3 +39,9 @@ jobs:
       # 6. Run your test suite
       - name: Run tests
         run: cargo test --all-features --verbose
+
+      # 7. Verify docs build cleanly without warnings (catches broken links)
+      - name: Check documentation build
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --no-deps --all-features
